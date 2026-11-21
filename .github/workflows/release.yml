@@ -1,0 +1,102 @@
+name: Release
+
+# Push a tag like v0.2.1 to build the plugin zip and publish a GitHub release with it attached.
+# The tag must match the "Version:" header in where-to-buy-pro.php.
+# Release notes come from release-notes/<tag>.md if it exists, otherwise from the commit history.
+# If that file starts with a "# Heading" line, the heading is the release title; otherwise the tag is.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          tools: composer:v2
+          coverage: none
+
+      - name: Check tag matches plugin version
+        id: version
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="$(sed -n 's/^ \* Version: *//p' where-to-buy-pro.php | tr -d '[:space:]')"
+          if [ "v${VERSION}" != "${TAG}" ]; then
+            echo "::error::Tag ${TAG} does not match plugin Version: ${VERSION} in where-to-buy-pro.php"
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Check Freemius keys are set
+        run: |
+          if grep -Eq "public const (ID|PUBLIC_KEY) = '';" src/Licence.php; then
+            echo "::error::Fill in Licence::ID and Licence::PUBLIC_KEY in src/Licence.php before releasing."
+            exit 1
+          fi
+
+      - name: Build zip
+        run: bin/build-zip.sh
+
+      - name: Smoke-check the zip
+        run: |
+          ZIP="dist/where-to-buy-pro-${{ steps.version.outputs.version }}.zip"
+          unzip -tq "$ZIP"
+          for f in where-to-buy-pro.php vendor/autoload.php vendor-prefixed/autoload.php src/Bootstrap.php vendor/freemius/wordpress-sdk/start.php; do
+            unzip -l "$ZIP" "where-to-buy-pro/$f" > /dev/null || { echo "::error::Missing $f in zip"; exit 1; }
+          done
+          mkdir -p /tmp/check && unzip -q "$ZIP" -d /tmp/check
+          find /tmp/check -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ZIP="dist/where-to-buy-pro-${{ steps.version.outputs.version }}.zip"
+          # Title from the notes file's "# Heading" (else the tag); body is the rest of the file.
+          BODY="${RUNNER_TEMP}/release-notes.md"
+          set +e
+          TITLE="$(bin/release-notes.sh "$TAG" "$BODY")"
+          STATUS=$?
+          set -e
+          case "$STATUS" in
+            0) NOTES=(--notes-file "$BODY") ;;
+            3) TITLE="$TAG"; NOTES=(--generate-notes) ;;
+            *) echo "::error::Could not read release-notes/${TAG}.md"; exit 1 ;;
+          esac
+          echo "Release title: ${TITLE}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # Release already exists (e.g. created by hand): keep its title and notes, (re)attach the zip.
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --verify-tag --title "$TITLE" "${NOTES[@]}"
+          fi
+
+      # Upload the same zip to Freemius → Deployment as "pending": check it there, then click Release.
+      # Needs the developer keys from Freemius → My Profile as repository secrets
+      # FREEMIUS_DEV_ID, FREEMIUS_DEV_PUBLIC_KEY and FREEMIUS_DEV_SECRET_KEY; skipped until they're set.
+      # Re-running is safe: a version already on Freemius isn't uploaded again.
+      - name: Upload to Freemius
+        env:
+          FREEMIUS_DEV_ID: ${{ secrets.FREEMIUS_DEV_ID }}
+          FREEMIUS_DEV_PUBLIC_KEY: ${{ secrets.FREEMIUS_DEV_PUBLIC_KEY }}
+          FREEMIUS_DEV_SECRET_KEY: ${{ secrets.FREEMIUS_DEV_SECRET_KEY }}
+        run: |
+          if [ -z "$FREEMIUS_DEV_ID" ] || [ -z "$FREEMIUS_DEV_PUBLIC_KEY" ] || [ -z "$FREEMIUS_DEV_SECRET_KEY" ]; then
+            echo "::warning::Freemius secrets aren't set, so the zip wasn't uploaded to Freemius. Upload it by hand in Freemius → Deployment."
+            exit 0
+          fi
+          php bin/freemius-deploy.php "dist/where-to-buy-pro-${{ steps.version.outputs.version }}.zip" "${{ steps.version.outputs.version }}" --release-mode=pending
