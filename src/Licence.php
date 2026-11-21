@@ -22,10 +22,10 @@ use WhereToBuyPro\Vendor\Bignall\WPFoundation\Plugin;
 final class Licence {
 
 	/** Freemius product ID, from the Freemius dashboard (Settings → Keys). */
-	public const ID = '';
+	public const ID = '45933';
 
 	/** Freemius public key (starts pk_). Public by design: it ships in the plugin. */
-	public const PUBLIC_KEY = '';
+	public const PUBLIC_KEY = 'pk_d05e5582ab8de0947f61936cd281d';
 
 	public const SLUG = 'where-to-buy-pro';
 	public const PAGE = 'wtbp-licence';
