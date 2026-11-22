@@ -11,7 +11,7 @@ WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 DEST="$WORK/$SLUG"
 
 mkdir -p "$DEST" "$OUT"
-cp -r "$ROOT"/{$SLUG.php,readme.txt,composer.json,composer.lock,src,assets} "$DEST/"
+cp -r "$ROOT"/{$SLUG.php,readme.txt,composer.json,composer.lock,src} "$DEST/"
 
 cd "$DEST"
 # Full install runs Strauss (a dev dependency), which writes vendor-prefixed/.
