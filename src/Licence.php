@@ -2,10 +2,13 @@
 /**
  * Licensing through Freemius.
  *
- * Where to Buy Pro is sold with a one-time licence. A licence is needed for the Pro screens
+ * Where to Buy Pro is sold with yearly, monthly and lifetime licences. A licence is needed for the Pro screens
  * (Import offers, cloaking from the item screen, click counts). Links and items made with Pro
  * keep working whatever happens to the licence, because they're ordinary Where to Buy items and
  * Affiliate Link Cloaker links.
+ *
+ * Buying happens on the product page, not Freemius's built-in pricing screen, so buyers see the
+ * same prices, refund terms and support wording as on the website.
  *
  * Until ID and PUBLIC_KEY are filled in, Freemius isn't loaded and the build counts as licensed,
  * so development builds can be tested. The release workflow refuses to build without them.
@@ -26,6 +29,9 @@ final class Licence {
 
 	/** Freemius public key (starts pk_). Public by design: it ships in the plugin. */
 	public const PUBLIC_KEY = 'pk_d05e5582ab8de0947f61936cd281d';
+
+	/** The product page, where the prices and buy buttons are. */
+	public const PRODUCT_URL = 'https://rbcreativesolutions.net/where-to-buy-pro/';
 
 	public const SLUG = 'where-to-buy-pro';
 	public const PAGE = 'wtbp-licence';
@@ -63,10 +69,14 @@ final class Licence {
 					'account' => false,
 					'contact' => false,
 					'support' => false,
+					'pricing' => false,
 					'parent'  => array( 'slug' => 'edit.php?post_type=wtb_item' ),
 				),
 			)
 		);
+
+		// Freemius's own buy and renew links go to the product page too.
+		self::$fs->add_filter( 'pricing_url', static fn (): string => self::PRODUCT_URL );
 
 		// WordPress keeps one uninstall hook per plugin, and both Freemius and WP Foundation
 		// register one. Whichever wins, WP Foundation's cleanup runs.
@@ -108,6 +118,6 @@ final class Licence {
 
 	/** Where to buy a licence. */
 	public static function buyUrl(): string {
-		return null !== self::$fs ? self::$fs->get_upgrade_url() : 'https://rbcreativesolutions.net/where-to-buy-pro/';
+		return self::PRODUCT_URL;
 	}
 }

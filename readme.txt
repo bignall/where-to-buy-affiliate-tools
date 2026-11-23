@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, cloaking, where to buy
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 Pro add-on for Where to Buy. Turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, shows clicks for each item and store, and emails you when links stop working.
@@ -29,6 +29,9 @@ Items and links made with Pro are ordinary Where to Buy items and Affiliate Link
 Releases: bump "Version:" in where-to-buy-pro.php and "Stable tag:" here, add release-notes/vX.Y.Z.md, commit, push a tag vX.Y.Z. The Release workflow builds the zip, publishes a GitHub release and uploads the zip to Freemius (as pending) when the FREEMIUS_DEV_* secrets are set. Licensing stays off until Licence::ID and Licence::PUBLIC_KEY are filled in; the release workflow refuses to build without them.
 
 == Changelog ==
+
+= 0.1.1 =
+* Buy a licence and Freemius's buy and renew links now open the product page, so buyers see the same prices, refund terms and support wording as on the website. Freemius's built-in pricing screen is turned off.
 
 = 0.1.0 =
 * First version: Import Offers (WarriorPlus, JVZoo), Cloak this link, click counts, weekly link check.
