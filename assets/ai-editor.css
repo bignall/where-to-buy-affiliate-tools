@@ -1,0 +1,63 @@
+/* Where to Buy Pro: Write with AI in the item editor. */
+.wtb-ai__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+.wtb-ai__opts {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+}
+.wtb-ai__status:empty {
+	display: none;
+}
+.wtb-ai__status {
+	margin: 0.5rem 0;
+	padding: 0.5rem 0.75rem;
+	border-inline-start: 4px solid #72aee6;
+	background: #f0f6fc;
+}
+.wtb-ai__status--ok {
+	border-color: #00a32a;
+	background: #edfaef;
+}
+.wtb-ai__status--error {
+	border-color: #d63638;
+	background: #fcf0f1;
+}
+.wtb-ai--busy .wtb-ai__status::before {
+	content: "";
+	display: inline-block;
+	inline-size: 0.9em;
+	block-size: 0.9em;
+	margin-inline-end: 0.5em;
+	vertical-align: -0.1em;
+	border: 2px solid currentColor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	animation: wtb-spin 0.8s linear infinite;
+}
+@keyframes wtb-spin {
+	to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.wtb-ai--busy .wtb-ai__status::before { animation: none; }
+}
+.wtb-ai__image {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	margin: 0.5rem 0;
+}
+.wtb-ai__image[hidden] {
+	display: none;
+}
+.wtb-ai__image img {
+	inline-size: 96px;
+	block-size: 96px;
+	object-fit: contain;
+	border: 1px solid #dcdcde;
+	background: #fff;
+}

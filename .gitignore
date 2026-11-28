@@ -4,3 +4,4 @@
 /vendor-prefixed/
 /dist/
 .phpunit.result.cache
+/tools/strauss/vendor/

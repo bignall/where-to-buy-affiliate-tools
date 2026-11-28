@@ -15,7 +15,7 @@ final class Bootstrap {
 
 	public const PREFIX       = 'wtbp';
 	public const CORE         = 'where-to-buy/where-to-buy.php';
-	public const CORE_VERSION = '0.10.0';
+	public const CORE_VERSION = '0.12.0';
 	public const CLOAKER      = 'aff-link-cloaker/aff-link-cloaker.php';
 
 	public static function plugin( string $file ): Plugin {
@@ -30,12 +30,20 @@ final class Bootstrap {
 			)
 			->requirement( array( self::class, 'coreVersion' ) )
 			->options( array( Settings::OPTION => Settings::defaults() ) )
+			->settings( Ai\Settings::store() )
+			->options(
+				array(
+					Ai\Writer::LOG   => array(),
+					Ai\Queue::OPTION => array(),
+					Ai\Queue::STATUS => array(),
+				)
+			)
 			->cron( DeadLinks::HOOK, 'weekly' )
 			->deleteDataOnUninstall( true )
 			->onReady( static fn ( Plugin $plugin ) => App::boot( $plugin ) );
 	}
 
-	/** Where to Buy must be new enough to have the item editor hooks Pro uses. */
+	/** Where to Buy must be new enough to have the item editor and Social posts hooks Pro uses. */
 	public static function coreVersion(): ?string {
 		if ( ! defined( 'WTB_FILE' ) ) {
 			return null; // Not active: the plugin requirement reports that.
