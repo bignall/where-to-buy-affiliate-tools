@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, cloaking, where to buy
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 
 Pro add-on for Where to Buy. Writes descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, shows clicks for each item and store, and emails you when links stop working.
@@ -34,6 +34,9 @@ Write with AI sends an item's title, short description, notes, categories and st
 Releases: bump "Version:" in where-to-buy-pro.php and "Stable tag:" here, add release-notes/vX.Y.Z.md, commit, push a tag vX.Y.Z. The Release workflow builds the zip, publishes a GitHub release and uploads the zip to Freemius (as pending) when the FREEMIUS_DEV_* secrets are set. Licensing stays off until Licence::ID and Licence::PUBLIC_KEY are filled in; the release workflow refuses to build without them.
 
 == Changelog ==
+
+= 0.2.1 =
+* Write with AI ignores store bot-check pages (eBay sends automated visits to one) and no longer suggests replacing links because of them.
 
 = 0.2.0 =
 * Write with AI: writes an item's short description, longer notes and social posts with Claude, from the item's own text or its store page. Button in the Social posts box, bulk action in the Items list, Where to Buy → AI Writing settings (API key, model, effort, voice). Uses the official Anthropic PHP SDK, bundled and prefixed, with requests going through WordPress.

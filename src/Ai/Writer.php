@@ -234,6 +234,7 @@ final class Writer {
 			. "- Never mention prices, discounts, deals, star ratings, review counts, rankings, \"best seller\" badges or stock levels: they change and some stores forbid quoting them.\n"
 			. "- No health, medical, income or results claims, and no promises about what the product will do for the reader.\n"
 			. "- If something is unclear, leave it out rather than guess.\n"
+			. "- A store page that shows a security check, captcha or \"are you a robot\" page just means it couldn't be read. It does not mean the link is wrong: never suggest changing or replacing the site owner's links.\n"
 			. "- Plain text only: no Markdown, no links, no URLs. A link to the item's page and an affiliate disclosure are added automatically, so don't include them or #ad.\n"
 			. "- If you can't find out enough to write honestly about the product, say so in the comment field and keep the other fields short and general.";
 	}
@@ -325,6 +326,11 @@ final class Writer {
 			if ( ! Items::isUrl( $url ) ) {
 				return '';
 			}
+		}
+		// Stores often send automated requests to a bot check (eBay's "splashui/challenge"):
+		// that isn't where people end up, so keep the original link.
+		if ( preg_match( '#(challenge|captcha|splashui|/security|bot-?check|verify-?human)#i', (string) wp_parse_url( $url, PHP_URL_PATH ) . '?' . (string) wp_parse_url( $url, PHP_URL_QUERY ) ) ) {
+			return '';
 		}
 		return $url !== $start ? $url : '';
 	}
