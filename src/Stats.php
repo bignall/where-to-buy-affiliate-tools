@@ -83,9 +83,10 @@ final class Stats {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT link_id, COUNT(*) AS total, SUM(clicked_at >= %s) AS d30, SUM(clicked_at >= %s) AS d7
-				FROM {$table} WHERE subid = %s AND link_id IN ({$in}) GROUP BY link_id",
+				FROM %i WHERE subid = %s AND link_id IN ({$in}) GROUP BY link_id",
 				gmdate( 'Y-m-d H:i:s', $now - 30 * DAY_IN_SECONDS ),
 				gmdate( 'Y-m-d H:i:s', $now - 7 * DAY_IN_SECONDS ),
+				$table,
 				$subid
 			),
 			ARRAY_A

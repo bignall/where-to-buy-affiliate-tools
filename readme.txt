@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, where to buy
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,10 +61,17 @@ Releases: bump "Version:" in where-to-buy-affiliate-tools.php and "Stable tag:" 
 
 == Upgrade Notice ==
 
+= 0.4.1 =
+Tidier code for the WordPress.org review. Nothing changes in how it works.
+
 = 0.4.0 =
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.4.1 =
+* Tidier code for the WordPress.org review: the import form cleans its choices before using them, and the click counts query names its table the way WordPress recommends.
+* Translations are left to WordPress to load, as it does for plugins on WordPress.org.
 
 = 0.4.0 =
 * New name: Where to Buy Affiliate Tools (formerly Where to Buy Pro), getting ready for WordPress.org. The plugin folder is now where-to-buy-affiliate-tools, and its settings page is Where to Buy → Affiliate Tools.

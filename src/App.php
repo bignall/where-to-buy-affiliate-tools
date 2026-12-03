@@ -17,7 +17,6 @@ final class App {
 
 	public static function boot( Plugin $plugin ): void {
 		self::$plugin = $plugin;
-		load_plugin_textdomain( 'where-to-buy-affiliate-tools', false, dirname( $plugin->basename() ) . '/languages' );
 
 		Settings::init();
 		DeadLinks::init();

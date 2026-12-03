@@ -47,8 +47,8 @@ final class ImportPage {
 		}
 		check_admin_referer( 'wtbp_import' );
 
-		$tab     = 'jvzoo' === ( $_POST['tab'] ?? '' ) ? 'jvzoo' : 'warriorplus';
-		$status  = 'publish' === ( $_POST['status'] ?? '' ) && current_user_can( 'publish_posts' ) ? 'publish' : 'draft';
+		$tab     = 'jvzoo' === sanitize_key( wp_unslash( $_POST['tab'] ?? '' ) ) ? 'jvzoo' : 'warriorplus';
+		$status  = 'publish' === sanitize_key( wp_unslash( $_POST['status'] ?? '' ) ) && current_user_can( 'publish_posts' ) ? 'publish' : 'draft';
 		$options = array(
 			'status'   => $status,
 			'category' => absint( $_POST['category'] ?? 0 ),
