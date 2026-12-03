@@ -34,7 +34,8 @@ final class Api {
 		 *
 		 * @param string|null $url Default null.
 		 */
-		$base = (string) apply_filters( 'wtbp_ai_base_url', null );
+		$base = apply_filters_deprecated( 'wtbp_ai_base_url', array( null ), '0.4.0', 'where_to_buy_affiliate_tools_ai_base_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$base = (string) apply_filters( 'where_to_buy_affiliate_tools_ai_base_url', $base );
 		$url  = rtrim( '' !== $base ? $base : self::BASE_URL, '/' ) . '/v1/messages';
 
 		$headers = array(
@@ -53,7 +54,7 @@ final class Api {
 			 *
 			 * @param int $timeout Default 180.
 			 */
-			'timeout'     => (int) apply_filters( 'wtbp_ai_timeout', 180 ),
+			'timeout'     => (int) apply_filters( 'where_to_buy_affiliate_tools_ai_timeout', apply_filters_deprecated( 'wtbp_ai_timeout', array( 180 ), '0.4.0', 'where_to_buy_affiliate_tools_ai_timeout' ) ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
 			'redirection' => 0,
 			'httpversion' => '1.1',
 			'headers'     => $headers,

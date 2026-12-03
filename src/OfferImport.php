@@ -44,7 +44,7 @@ final class OfferImport {
 
 		$store_id = NetworkStores::ensure( $offer->source );
 		if ( '' === $store_id ) {
-			return $fail( new WP_Error( 'wtbp_network', __( 'This link isn’t from WarriorPlus or JVZoo.', 'where-to-buy-pro' ) ) );
+			return $fail( new WP_Error( 'wtbp_network', __( 'This link isn’t from WarriorPlus or JVZoo.', 'where-to-buy-affiliate-tools' ) ) );
 		}
 
 		$link_id = Cloak::linkForOffer( $offer );
@@ -61,7 +61,7 @@ final class OfferImport {
 			wp_slash(
 				array(
 					'post_type'   => Items::POST_TYPE,
-					'post_title'  => '' !== $offer->name ? $offer->name : __( 'Untitled offer', 'where-to-buy-pro' ),
+					'post_title'  => '' !== $offer->name ? $offer->name : __( 'Untitled offer', 'where-to-buy-affiliate-tools' ),
 					'post_status' => $status,
 				)
 			),

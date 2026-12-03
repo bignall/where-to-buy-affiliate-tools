@@ -1,5 +1,5 @@
 {
-	"name": "bignall/where-to-buy-pro-strauss",
+	"name": "bignall/where-to-buy-affiliate-tools-strauss",
 	"description": "Strauss, installed apart from the plugin's vendor/ so pruning prefixed packages there cannot remove Strauss's own dependencies (e.g. psr/log).",
 	"type": "project",
 	"license": "GPL-2.0-or-later",

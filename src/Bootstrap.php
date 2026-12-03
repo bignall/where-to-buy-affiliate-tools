@@ -36,9 +36,9 @@ final class Bootstrap {
 			->registration(
 				new RemoteRegistrationHandler( self::REGISTER_URL ),
 				perks: array(
-					__( 'Priority email support', 'where-to-buy-pro' ),
-					__( 'Early access to new versions', 'where-to-buy-pro' ),
-					__( 'Setup tips for Where to Buy Pro', 'where-to-buy-pro' ),
+					__( 'Priority email support', 'where-to-buy-affiliate-tools' ),
+					__( 'Early access to new versions', 'where-to-buy-affiliate-tools' ),
+					__( 'Setup tips for Where to Buy Affiliate Tools', 'where-to-buy-affiliate-tools' ),
 				),
 				privacyUrl: self::PRIVACY_URL,
 				confirmByEmail: true
@@ -88,7 +88,7 @@ final class Bootstrap {
 			return null;
 		}
 		/* translators: %s: plugin name */
-		return sprintf( __( 'The plugin "%s" must be installed and active.', 'where-to-buy-pro' ), 'Offer Link Cloaker' );
+		return sprintf( __( 'The plugin "%s" must be installed and active.', 'where-to-buy-affiliate-tools' ), 'Offer Link Cloaker' );
 	}
 
 	/** Where to Buy must be new enough to have the item editor and Social posts hooks Pro uses. */
@@ -101,6 +101,6 @@ final class Bootstrap {
 			return null;
 		}
 		/* translators: 1: required version, 2: installed version */
-		return sprintf( __( 'Where to Buy Pro needs Where to Buy %1$s or newer (you have %2$s).', 'where-to-buy-pro' ), self::CORE_VERSION, $version );
+		return sprintf( __( 'Where to Buy Affiliate Tools needs Where to Buy %1$s or newer (you have %2$s).', 'where-to-buy-affiliate-tools' ), self::CORE_VERSION, $version );
 	}
 }

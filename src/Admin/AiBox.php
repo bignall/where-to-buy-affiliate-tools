@@ -44,14 +44,14 @@ final class AiBox {
 				'item' => (int) get_the_ID(),
 				'ns'   => 'wtbp/v1',
 				'text' => array(
-					'working'   => __( 'Claude is reading and writing. This can take a minute or two…', 'where-to-buy-pro' ),
-					'done'      => __( 'Done. Read it through, change anything that isn’t right, then save.', 'where-to-buy-pro' ),
-					'readPage'  => __( 'Claude read the store page.', 'where-to-buy-pro' ),
-					'fromItem'  => __( 'Written from the item’s own text.', 'where-to-buy-pro' ),
-					'kept'      => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'where-to-buy-pro' ),
-					'failed'    => __( 'Writing failed:', 'where-to-buy-pro' ),
-					'imageDone' => __( 'Photo set.', 'where-to-buy-pro' ),
-					'saveFirst' => __( 'Save the item once (as a draft is fine) before writing with AI.', 'where-to-buy-pro' ),
+					'working'   => __( 'Claude is reading and writing. This can take a minute or two…', 'where-to-buy-affiliate-tools' ),
+					'done'      => __( 'Done. Read it through, change anything that isn’t right, then save.', 'where-to-buy-affiliate-tools' ),
+					'readPage'  => __( 'Claude read the store page.', 'where-to-buy-affiliate-tools' ),
+					'fromItem'  => __( 'Written from the item’s own text.', 'where-to-buy-affiliate-tools' ),
+					'kept'      => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'where-to-buy-affiliate-tools' ),
+					'failed'    => __( 'Writing failed:', 'where-to-buy-affiliate-tools' ),
+					'imageDone' => __( 'Photo set.', 'where-to-buy-affiliate-tools' ),
+					'saveFirst' => __( 'Save the item once (as a draft is fine) before writing with AI.', 'where-to-buy-affiliate-tools' ),
 				),
 			)
 		);
@@ -64,33 +64,33 @@ final class AiBox {
 		<div class="wtb-ai">
 			<?php if ( AiSettings::isConfigured() ) : ?>
 				<p class="wtb-ai__bar">
-					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'where-to-buy-pro' ); ?></button>
+					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'where-to-buy-affiliate-tools' ); ?></button>
 					<span class="wtb-ai__opts">
-						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'where-to-buy-pro' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Longer notes', 'where-to-buy-pro' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'where-to-buy-pro' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'where-to-buy-pro' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'where-to-buy-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Longer notes', 'where-to-buy-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'where-to-buy-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'where-to-buy-affiliate-tools' ); ?></label>
 					</span>
 				</p>
 				<p class="wtb-ai__page">
-					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'where-to-buy-pro' ); ?></label>
+					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'where-to-buy-affiliate-tools' ); ?></label>
 					<input type="url" id="wtb-read-page" name="wtb_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( (string) get_post_meta( $post->ID, Meta::READ_PAGE, true ) ); ?>" />
-					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'where-to-buy-pro' ); ?></span>
+					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'where-to-buy-affiliate-tools' ); ?></span>
 				</p>
 				<p class="wtb-ai__status" role="status" aria-live="polite"></p>
 				<div class="wtb-ai__image" hidden>
 					<img alt="" />
-					<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'where-to-buy-pro' ); ?></button>
-					<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'where-to-buy-pro' ); ?></span></p>
+					<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'where-to-buy-affiliate-tools' ); ?></button>
+					<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'where-to-buy-affiliate-tools' ); ?></span></p>
 				</div>
 				<?php if ( $at ) : ?>
 					<p class="description">
 					<?php
 					printf(
 						/* translators: 1: date, 2: where the text came from. */
-						esc_html__( 'Last written with AI on %1$s (%2$s).', 'where-to-buy-pro' ),
+						esc_html__( 'Last written with AI on %1$s (%2$s).', 'where-to-buy-affiliate-tools' ),
 						esc_html( wp_date( (string) get_option( 'date_format' ), $at ) ),
-						'page' === $source ? esc_html__( 'read the store page', 'where-to-buy-pro' ) : esc_html__( 'from the item’s own text', 'where-to-buy-pro' )
+						'page' === $source ? esc_html__( 'read the store page', 'where-to-buy-affiliate-tools' ) : esc_html__( 'from the item’s own text', 'where-to-buy-affiliate-tools' )
 					);
 					?>
 					</p>
@@ -100,7 +100,7 @@ final class AiBox {
 					<?php
 					printf(
 						/* translators: %s: link to the AI Writing settings. */
-						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to write these with AI.', 'where-to-buy-pro' ) ),
+						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to write these with AI.', 'where-to-buy-affiliate-tools' ) ),
 						esc_url( AiSettingsPage::url() )
 					);
 					?>
@@ -134,7 +134,7 @@ final class AiBox {
 	/** @param array<string, string> $actions */
 	public static function bulkActions( array $actions ): array {
 		if ( AiSettings::isConfigured() ) {
-			$actions[ self::BULK ] = __( 'Write with AI', 'where-to-buy-pro' );
+			$actions[ self::BULK ] = __( 'Write with AI', 'where-to-buy-affiliate-tools' );
 		}
 		return $actions;
 	}
@@ -165,14 +165,14 @@ final class AiBox {
 		$queued = isset( $_GET['wtbp_ai_queued'] ) ? absint( $_GET['wtbp_ai_queued'] ) : 0;
 		if ( $queued ) {
 			/* translators: %d: number of items. */
-			echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( sprintf( _n( '%d item is queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', '%d items are queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', $queued, 'where-to-buy-pro' ), $queued ) ) . '</p></div>';
+			echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( sprintf( _n( '%d item is queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', '%d items are queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', $queued, 'where-to-buy-affiliate-tools' ), $queued ) ) . '</p></div>';
 		} elseif ( $pending ) {
 			/* translators: 1: items left, 2: items done. */
-			echo '<div class="notice notice-info"><p>' . esc_html( sprintf( __( 'Writing with AI: %1$d left, %2$d done. Reload to see progress.', 'where-to-buy-pro' ), $pending, $status['done'] ) ) . '</p></div>';
+			echo '<div class="notice notice-info"><p>' . esc_html( sprintf( __( 'Writing with AI: %1$d left, %2$d done. Reload to see progress.', 'where-to-buy-affiliate-tools' ), $pending, $status['done'] ) ) . '</p></div>';
 		}
 		if ( $status['failed'] && ! $pending ) {
 			/* translators: 1: number of failed items, 2: the last error. */
-			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( sprintf( __( 'Writing with AI failed for %1$d item(s). Last error: %2$s', 'where-to-buy-pro' ), $status['failed'], $status['error'] ) ) . '</p></div>';
+			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( sprintf( __( 'Writing with AI failed for %1$d item(s). Last error: %2$s', 'where-to-buy-affiliate-tools' ), $status['failed'], $status['error'] ) ) . '</p></div>';
 			// Shown once.
 			update_option(
 				Queue::STATUS,

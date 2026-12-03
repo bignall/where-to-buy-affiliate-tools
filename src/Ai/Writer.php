@@ -37,10 +37,10 @@ final class Writer {
 	public static function write( int $item_id ): array|\WP_Error {
 		$post = get_post( $item_id );
 		if ( ! $post || Items::POST_TYPE !== $post->post_type ) {
-			return new \WP_Error( 'wtb_ai_item', __( 'That item doesn’t exist.', 'where-to-buy-pro' ) );
+			return new \WP_Error( 'wtb_ai_item', __( 'That item doesn’t exist.', 'where-to-buy-affiliate-tools' ) );
 		}
 		if ( ! Settings::isConfigured() ) {
-			return new \WP_Error( 'wtb_ai_no_key', __( 'Add an Anthropic API key under Where to Buy → AI Writing first.', 'where-to-buy-pro' ) );
+			return new \WP_Error( 'wtb_ai_no_key', __( 'Add an Anthropic API key under Where to Buy → AI Writing first.', 'where-to-buy-affiliate-tools' ) );
 		}
 		if ( function_exists( 'set_time_limit' ) ) {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- reading a page and writing can take a minute or two.
@@ -105,12 +105,12 @@ final class Writer {
 			return self::fail( $item_id, self::apiError( $e ) );
 		} catch ( \Throwable $e ) {
 			/* translators: %s: error message. */
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_error', sprintf( __( 'Writing failed: %s', 'where-to-buy-pro' ), $e->getMessage() ) ) );
+			return self::fail( $item_id, new \WP_Error( 'wtb_ai_error', sprintf( __( 'Writing failed: %s', 'where-to-buy-affiliate-tools' ), $e->getMessage() ) ) );
 		}
 
 		$stop = (string) ( $message['stop_reason'] ?? '' );
 		if ( 'refusal' === $stop ) {
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_refusal', __( 'Claude declined to write about this item.', 'where-to-buy-pro' ) ) );
+			return self::fail( $item_id, new \WP_Error( 'wtb_ai_refusal', __( 'Claude declined to write about this item.', 'where-to-buy-affiliate-tools' ) ) );
 		}
 
 		$json      = '';
@@ -130,9 +130,9 @@ final class Writer {
 		$read_page = $read_page || $turns > 0;
 		$data      = json_decode( $json, true );
 		if ( ! is_array( $data ) || ! isset( $data['social_short'] ) ) {
-			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'where-to-buy-pro' ) : __( 'The answer wasn’t in the expected format.', 'where-to-buy-pro' );
+			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'where-to-buy-affiliate-tools' ) : __( 'The answer wasn’t in the expected format.', 'where-to-buy-affiliate-tools' );
 			/* translators: %s: reason. */
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_format', sprintf( __( 'Writing failed: %s', 'where-to-buy-pro' ), $why ) ) );
+			return self::fail( $item_id, new \WP_Error( 'wtb_ai_format', sprintf( __( 'Writing failed: %s', 'where-to-buy-affiliate-tools' ), $why ) ) );
 		}
 
 		$image = esc_url_raw( trim( (string) ( $data['image_url'] ?? '' ) ), array( 'https' ) );
@@ -150,7 +150,7 @@ final class Writer {
 			'comment'      => trim( sanitize_textarea_field( (string) ( $data['comment'] ?? '' ) ) ),
 			'model'        => $used,
 		);
-		self::log( $item_id, true, $result['read_page'] ? __( 'Read the store page', 'where-to-buy-pro' ) : __( 'From the item’s own text', 'where-to-buy-pro' ), $used );
+		self::log( $item_id, true, $result['read_page'] ? __( 'Read the store page', 'where-to-buy-affiliate-tools' ) : __( 'From the item’s own text', 'where-to-buy-affiliate-tools' ), $used );
 		return $result;
 	}
 
@@ -181,20 +181,20 @@ final class Writer {
 	private static function apiError( ApiException $e ): \WP_Error {
 		if ( 0 === $e->status ) {
 			/* translators: %s: error message. */
-			return new \WP_Error( 'wtb_ai_connect', sprintf( __( 'Couldn’t reach the Anthropic API: %s', 'where-to-buy-pro' ), $e->getMessage() ) );
+			return new \WP_Error( 'wtb_ai_connect', sprintf( __( 'Couldn’t reach the Anthropic API: %s', 'where-to-buy-affiliate-tools' ), $e->getMessage() ) );
 		}
 		if ( 401 === $e->status || 403 === $e->status ) {
-			return new \WP_Error( 'wtb_ai_auth', __( 'The Anthropic API key was refused. Check it under Where to Buy → AI Writing.', 'where-to-buy-pro' ) );
+			return new \WP_Error( 'wtb_ai_auth', __( 'The Anthropic API key was refused. Check it under Where to Buy → AI Writing.', 'where-to-buy-affiliate-tools' ) );
 		}
 		if ( 429 === $e->status ) {
-			return new \WP_Error( 'wtb_ai_rate', __( 'The Anthropic API is busy (rate limit). Try again in a few minutes.', 'where-to-buy-pro' ) );
+			return new \WP_Error( 'wtb_ai_rate', __( 'The Anthropic API is busy (rate limit). Try again in a few minutes.', 'where-to-buy-affiliate-tools' ) );
 		}
 		if ( $e->status >= 500 ) {
-			return new \WP_Error( 'wtb_ai_busy', __( 'Anthropic’s servers are busy or having trouble right now. Try again in a few minutes.', 'where-to-buy-pro' ) );
+			return new \WP_Error( 'wtb_ai_busy', __( 'Anthropic’s servers are busy or having trouble right now. Try again in a few minutes.', 'where-to-buy-affiliate-tools' ) );
 		}
 		$detail = '' !== $e->getMessage() ? $e->getMessage() : sprintf( 'HTTP %d', $e->status );
 		/* translators: %s: error from the Anthropic API. */
-		return new \WP_Error( 'wtb_ai_api', sprintf( __( 'The Anthropic API returned an error: %s', 'where-to-buy-pro' ), $detail ) );
+		return new \WP_Error( 'wtb_ai_api', sprintf( __( 'The Anthropic API returned an error: %s', 'where-to-buy-affiliate-tools' ), $detail ) );
 	}
 
 	/**
@@ -232,7 +232,7 @@ final class Writer {
 			array_unshift(
 				$stores,
 				array(
-					'name'   => __( 'the product’s own page', 'where-to-buy-pro' ),
+					'name'   => __( 'the product’s own page', 'where-to-buy-affiliate-tools' ),
 					'page'   => $read,
 					'amazon' => self::isAmazon( $read ),
 				)
@@ -281,7 +281,7 @@ final class Writer {
 			$lines[] = 'Categories: ' . implode( ', ', $facts['categories'] );
 		}
 		foreach ( $facts['stores'] as $store ) {
-			$lines[] = __( 'the product’s own page', 'where-to-buy-pro' ) === $store['name']
+			$lines[] = __( 'the product’s own page', 'where-to-buy-affiliate-tools' ) === $store['name']
 				? 'Product page (read this first): ' . $store['page']
 				: 'Sold at ' . $store['name'] . ( '' !== $store['page'] ? ': ' . $store['page'] : '' );
 		}

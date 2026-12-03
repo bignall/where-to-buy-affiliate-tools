@@ -55,17 +55,17 @@ final class Cloak {
 	public static function problem( int $link_id ): string {
 		$post = get_post( $link_id );
 		if ( ! $post || Links::POST_TYPE !== $post->post_type ) {
-			return __( 'The cloaked link was deleted.', 'where-to-buy-pro' );
+			return __( 'The cloaked link was deleted.', 'where-to-buy-affiliate-tools' );
 		}
 		if ( 'publish' !== $post->post_status ) {
-			return __( 'The cloaked link isn’t published.', 'where-to-buy-pro' );
+			return __( 'The cloaked link isn’t published.', 'where-to-buy-affiliate-tools' );
 		}
 		if ( Links::isDead( $link_id ) ) {
 			$status = Links::meta( $link_id, 'request_status' );
 			return '' !== $status && 'ACTIVE' !== $status
 				/* translators: %s: affiliate status such as PAUSED or BANNED */
-				? sprintf( __( 'The network says your status for this offer is %s, so it no longer pays.', 'where-to-buy-pro' ), $status )
-				: __( 'The offer has ended.', 'where-to-buy-pro' );
+				? sprintf( __( 'The network says your status for this offer is %s, so it no longer pays.', 'where-to-buy-affiliate-tools' ), $status )
+				: __( 'The offer has ended.', 'where-to-buy-affiliate-tools' );
 		}
 		return '';
 	}

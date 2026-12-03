@@ -17,7 +17,7 @@ final class App {
 
 	public static function boot( Plugin $plugin ): void {
 		self::$plugin = $plugin;
-		load_plugin_textdomain( 'where-to-buy-pro', false, dirname( $plugin->basename() ) . '/languages' );
+		load_plugin_textdomain( 'where-to-buy-affiliate-tools', false, dirname( $plugin->basename() ) . '/languages' );
 
 		Settings::init();
 		DeadLinks::init();
@@ -39,13 +39,13 @@ final class App {
 
 	public static function plugin(): Plugin {
 		if ( null === self::$plugin ) {
-			throw new \LogicException( 'Where to Buy Pro is not ready yet.' );
+			throw new \LogicException( 'Where to Buy Affiliate Tools is not ready yet.' );
 		}
 		return self::$plugin;
 	}
 
 	public static function url( string $path = '' ): string {
-		return plugins_url( $path, WTBP_FILE );
+		return plugins_url( $path, WHERE_TO_BUY_AFFILIATE_TOOLS_FILE );
 	}
 
 	public static function version(): string {

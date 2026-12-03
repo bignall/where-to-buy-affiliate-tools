@@ -1,4 +1,4 @@
-/* Where to Buy Pro: "Write with AI" in the item editor. Nothing is saved here; you save the item. */
+/* Where to Buy Affiliate Tools: "Write with AI" in the item editor. Nothing is saved here; you save the item. */
 ( function () {
 	var cfg = window.wtbAi || {};
 	var t = cfg.text || {};

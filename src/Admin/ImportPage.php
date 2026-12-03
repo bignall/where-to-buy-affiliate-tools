@@ -33,7 +33,7 @@ final class ImportPage {
 	}
 
 	public static function menu(): void {
-		add_submenu_page( 'edit.php?post_type=wtb_item', __( 'Import Offers', 'where-to-buy-pro' ), __( 'Import Offers', 'where-to-buy-pro' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( 'edit.php?post_type=wtb_item', __( 'Import Offers', 'where-to-buy-affiliate-tools' ), __( 'Import Offers', 'where-to-buy-affiliate-tools' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	private static function tab(): string {
@@ -43,7 +43,7 @@ final class ImportPage {
 
 	public static function handle(): void {
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'You can’t do that.', 'where-to-buy-pro' ), 403 );
+			wp_die( esc_html__( 'You can’t do that.', 'where-to-buy-affiliate-tools' ), 403 );
 		}
 		check_admin_referer( 'wtbp_import' );
 
@@ -77,7 +77,7 @@ final class ImportPage {
 					$errors[] = $row['url'] . ': ' . $offer->get_error_message();
 				} elseif ( 'jvzoo' !== $offer->source && 'warriorplus' !== $offer->source ) {
 					/* translators: %s: pasted URL */
-					$errors[] = sprintf( __( '%s isn’t a JVZoo or WarriorPlus affiliate link.', 'where-to-buy-pro' ), $row['url'] );
+					$errors[] = sprintf( __( '%s isn’t a JVZoo or WarriorPlus affiliate link.', 'where-to-buy-affiliate-tools' ), $row['url'] );
 				} else {
 					$offers[] = $offer;
 				}
@@ -103,8 +103,8 @@ final class ImportPage {
 		$tab = self::tab();
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Import Offers', 'where-to-buy-pro' ); ?></h1>
-			<p><?php esc_html_e( 'Make a Where to Buy item for each offer you promote. Each item gets the offer’s cloaked link, so clicks are counted and the button hides itself if the offer stops paying.', 'where-to-buy-pro' ); ?></p>
+			<h1><?php esc_html_e( 'Import Offers', 'where-to-buy-affiliate-tools' ); ?></h1>
+			<p><?php esc_html_e( 'Make a Where to Buy item for each offer you promote. Each item gets the offer’s cloaked link, so clicks are counted and the button hides itself if the offer stops paying.', 'where-to-buy-affiliate-tools' ); ?></p>
 
 			<?php self::results(); ?>
 
@@ -121,7 +121,7 @@ final class ImportPage {
 				$ready = 'warriorplus' === $tab ? self::warriorPlus() : self::jvzoo();
 				if ( $ready ) {
 					self::options();
-					submit_button( __( 'Create items', 'where-to-buy-pro' ) );
+					submit_button( __( 'Create items', 'where-to-buy-affiliate-tools' ) );
 				}
 				?>
 			</form>
@@ -133,7 +133,7 @@ final class ImportPage {
 	private static function warriorPlus(): bool {
 		$source = Cloak::source( 'warriorplus' );
 		if ( ! $source || ! $source->canListOffers() ) {
-			echo '<p>' . wp_kses_post( sprintf( /* translators: %s: settings URL */ __( 'Add your WarriorPlus API key in <a href="%s">Affiliate Links → Settings</a> first, then come back here.', 'where-to-buy-pro' ), esc_url( Cloak::settingsUrl() ) ) ) . '</p>';
+			echo '<p>' . wp_kses_post( sprintf( /* translators: %s: settings URL */ __( 'Add your WarriorPlus API key in <a href="%s">Offer Links → Settings</a> first, then come back here.', 'where-to-buy-affiliate-tools' ), esc_url( Cloak::settingsUrl() ) ) ) . '</p>';
 			return false;
 		}
 		$fresh  = isset( $_GET['refresh'] ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -150,26 +150,26 @@ final class ImportPage {
 		?>
 		<p>
 			<?php if ( $all ) : ?>
-				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus' ) ) ); ?>"><?php esc_html_e( 'Show approved offers only', 'where-to-buy-pro' ); ?></a>
+				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus' ) ) ); ?>"><?php esc_html_e( 'Show approved offers only', 'where-to-buy-affiliate-tools' ); ?></a>
 			<?php else : ?>
-				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'all' => 1 ) ) ); ?>"><?php esc_html_e( 'Show all offers, including ones you’re not approved for', 'where-to-buy-pro' ); ?></a>
+				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'all' => 1 ) ) ); ?>"><?php esc_html_e( 'Show all offers, including ones you’re not approved for', 'where-to-buy-affiliate-tools' ); ?></a>
 			<?php endif; ?>
-			· <a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'refresh' => 1 ) + ( $all ? array( 'all' => 1 ) : array() ) ) ); ?>"><?php esc_html_e( 'Refresh from WarriorPlus', 'where-to-buy-pro' ); ?></a>
+			· <a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'refresh' => 1 ) + ( $all ? array( 'all' => 1 ) : array() ) ) ); ?>"><?php esc_html_e( 'Refresh from WarriorPlus', 'where-to-buy-affiliate-tools' ); ?></a>
 		</p>
 		<?php
 		if ( ! $offers ) {
-			echo '<p>' . esc_html__( 'No offers to show.', 'where-to-buy-pro' ) . '</p>';
+			echo '<p>' . esc_html__( 'No offers to show.', 'where-to-buy-affiliate-tools' ) . '</p>';
 			return false;
 		}
 		?>
 		<table class="widefat striped">
 			<thead>
 				<tr>
-					<td class="check-column"><input type="checkbox" id="wtbp-all" aria-label="<?php esc_attr_e( 'Select all', 'where-to-buy-pro' ); ?>" onclick="document.querySelectorAll('.wtbp-offer').forEach(c=>{if(!c.disabled)c.checked=this.checked})" /></td>
-					<th><?php esc_html_e( 'Offer', 'where-to-buy-pro' ); ?></th>
-					<th><?php esc_html_e( 'Vendor', 'where-to-buy-pro' ); ?></th>
-					<th><?php esc_html_e( 'Your status', 'where-to-buy-pro' ); ?></th>
-					<th><?php esc_html_e( 'Item', 'where-to-buy-pro' ); ?></th>
+					<td class="check-column"><input type="checkbox" id="wtbp-all" aria-label="<?php esc_attr_e( 'Select all', 'where-to-buy-affiliate-tools' ); ?>" onclick="document.querySelectorAll('.wtbp-offer').forEach(c=>{if(!c.disabled)c.checked=this.checked})" /></td>
+					<th><?php esc_html_e( 'Offer', 'where-to-buy-affiliate-tools' ); ?></th>
+					<th><?php esc_html_e( 'Vendor', 'where-to-buy-affiliate-tools' ); ?></th>
+					<th><?php esc_html_e( 'Your status', 'where-to-buy-affiliate-tools' ); ?></th>
+					<th><?php esc_html_e( 'Item', 'where-to-buy-affiliate-tools' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -188,7 +188,7 @@ final class ImportPage {
 						<?php if ( $item_id ) : ?>
 							<a href="<?php echo esc_url( (string) get_edit_post_link( $item_id ) ); ?>"><?php echo esc_html( get_the_title( $item_id ) ); ?></a>
 						<?php elseif ( ! $offer->isPromotable() ) : ?>
-							<?php esc_html_e( 'Not approved yet', 'where-to-buy-pro' ); ?>
+							<?php esc_html_e( 'Not approved yet', 'where-to-buy-affiliate-tools' ); ?>
 						<?php else : ?>
 							—
 						<?php endif; ?>
@@ -203,8 +203,8 @@ final class ImportPage {
 
 	private static function jvzoo(): bool {
 		?>
-		<p><?php esc_html_e( 'Paste your JVZoo affiliate links, one per line, as “Product name | link” or just the link (JVZoo product names are filled in for you). WarriorPlus links work here too.', 'where-to-buy-pro' ); ?></p>
-		<p><label class="screen-reader-text" for="wtbp-links"><?php esc_html_e( 'Affiliate links', 'where-to-buy-pro' ); ?></label>
+		<p><?php esc_html_e( 'Paste your JVZoo affiliate links, one per line, as “Product name | link” or just the link (JVZoo product names are filled in for you). WarriorPlus links work here too.', 'where-to-buy-affiliate-tools' ); ?></p>
+		<p><label class="screen-reader-text" for="wtbp-links"><?php esc_html_e( 'Affiliate links', 'where-to-buy-affiliate-tools' ); ?></label>
 		<textarea id="wtbp-links" name="links" rows="8" class="large-text code" placeholder="https://www.jvzoo.com/c/12345/67890"></textarea></p>
 		<?php
 		return true;
@@ -221,10 +221,10 @@ final class ImportPage {
 		?>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><label for="wtbp-category"><?php esc_html_e( 'Category', 'where-to-buy-pro' ); ?></label></th>
+				<th scope="row"><label for="wtbp-category"><?php esc_html_e( 'Category', 'where-to-buy-affiliate-tools' ); ?></label></th>
 				<td>
 					<select id="wtbp-category" name="category">
-						<option value="0"><?php esc_html_e( '— none —', 'where-to-buy-pro' ); ?></option>
+						<option value="0"><?php esc_html_e( '— none —', 'where-to-buy-affiliate-tools' ); ?></option>
 						<?php foreach ( is_array( $terms ) ? $terms : array() as $term ) : ?>
 							<option value="<?php echo esc_attr( (string) $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option>
 						<?php endforeach; ?>
@@ -232,11 +232,11 @@ final class ImportPage {
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'New items', 'where-to-buy-pro' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'New items', 'where-to-buy-affiliate-tools' ); ?></th>
 				<td>
-					<label><input type="radio" name="status" value="draft" <?php checked( 'draft', $status ); ?> /> <?php esc_html_e( 'Drafts', 'where-to-buy-pro' ); ?></label>
+					<label><input type="radio" name="status" value="draft" <?php checked( 'draft', $status ); ?> /> <?php esc_html_e( 'Drafts', 'where-to-buy-affiliate-tools' ); ?></label>
 					&nbsp;
-					<label><input type="radio" name="status" value="publish" <?php checked( 'publish', $status ); ?> /> <?php esc_html_e( 'Published', 'where-to-buy-pro' ); ?></label>
+					<label><input type="radio" name="status" value="publish" <?php checked( 'publish', $status ); ?> /> <?php esc_html_e( 'Published', 'where-to-buy-affiliate-tools' ); ?></label>
 				</td>
 			</tr>
 		</table>
@@ -260,16 +260,16 @@ final class ImportPage {
 			return;
 		}
 		$labels = array(
-			'created' => __( 'Item created', 'where-to-buy-pro' ),
-			'exists'  => __( 'Already had an item', 'where-to-buy-pro' ),
-			'error'   => __( 'Not imported', 'where-to-buy-pro' ),
+			'created' => __( 'Item created', 'where-to-buy-affiliate-tools' ),
+			'exists'  => __( 'Already had an item', 'where-to-buy-affiliate-tools' ),
+			'error'   => __( 'Not imported', 'where-to-buy-affiliate-tools' ),
 		);
 		foreach ( $data['errors'] as $error ) {
 			echo '<div class="notice notice-error"><p>' . esc_html( $error ) . '</p></div>';
 		}
 		if ( ! $data['results'] ) {
 			if ( ! $data['errors'] ) {
-				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Nothing was selected.', 'where-to-buy-pro' ) . '</p></div>';
+				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Nothing was selected.', 'where-to-buy-affiliate-tools' ) . '</p></div>';
 			}
 			return;
 		}

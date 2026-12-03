@@ -26,11 +26,11 @@ final class ClickColumns {
 		foreach ( $cols as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'wtb_stores' === $key ) {
-				$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'where-to-buy-pro' );
+				$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'where-to-buy-affiliate-tools' );
 			}
 		}
 		if ( ! isset( $new['wtbp_clicks'] ) ) {
-			$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'where-to-buy-pro' );
+			$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'where-to-buy-affiliate-tools' );
 		}
 		return $new;
 	}
@@ -41,7 +41,7 @@ final class ClickColumns {
 		}
 		$total = Stats::itemTotal( $post_id );
 		if ( null === $total ) {
-			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'No cloaked links', 'where-to-buy-pro' ) . '</span>';
+			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'No cloaked links', 'where-to-buy-affiliate-tools' ) . '</span>';
 			return;
 		}
 		echo esc_html( number_format_i18n( $total ) );

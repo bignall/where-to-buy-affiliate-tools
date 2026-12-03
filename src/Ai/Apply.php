@@ -76,7 +76,7 @@ final class Apply {
 	 */
 	public static function setImage( int $item_id, string $url ): int|\WP_Error {
 		if ( Writer::isAmazon( $url ) || ! str_starts_with( $url, 'https://' ) ) {
-			return new \WP_Error( 'wtb_ai_image', __( 'That image can’t be used.', 'where-to-buy-pro' ) );
+			return new \WP_Error( 'wtb_ai_image', __( 'That image can’t be used.', 'where-to-buy-affiliate-tools' ) );
 		}
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';

@@ -93,11 +93,11 @@ final class DeadLinks {
 		$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 		if ( ! $problems ) {
 			/* translators: %s: site name */
-			return sprintf( __( '[%s] Where to Buy: all store links are working', 'where-to-buy-pro' ), $site );
+			return sprintf( __( '[%s] Where to Buy: all store links are working', 'where-to-buy-affiliate-tools' ), $site );
 		}
 		return sprintf(
 			/* translators: 1: site name, 2: number of links */
-			_n( '[%1$s] Where to Buy: %2$d store link needs attention', '[%1$s] Where to Buy: %2$d store links need attention', count( $problems ), 'where-to-buy-pro' ),
+			_n( '[%1$s] Where to Buy: %2$d store link needs attention', '[%1$s] Where to Buy: %2$d store links need attention', count( $problems ), 'where-to-buy-affiliate-tools' ),
 			$site,
 			count( $problems )
 		);
@@ -106,10 +106,10 @@ final class DeadLinks {
 	/** @param list<array{item_id: int, title: string, store: string, reason: string, cloaked: bool}> $problems */
 	public static function body( array $problems ): string {
 		if ( ! $problems ) {
-			return __( 'Every store link on your published Where to Buy items is working. You’ll only get this email in weeks when something needs fixing.', 'where-to-buy-pro' ) . "\n";
+			return __( 'Every store link on your published Where to Buy items is working. You’ll only get this email in weeks when something needs fixing.', 'where-to-buy-affiliate-tools' ) . "\n";
 		}
 		$lines   = array();
-		$lines[] = __( 'These store buttons are hidden on your site, so visitors can’t use them:', 'where-to-buy-pro' );
+		$lines[] = __( 'These store buttons are hidden on your site, so visitors can’t use them:', 'where-to-buy-affiliate-tools' );
 		$lines[] = '';
 		$by_item = array();
 		foreach ( $problems as $p ) {
@@ -120,11 +120,11 @@ final class DeadLinks {
 			foreach ( $rows as $p ) {
 				$lines[] = '  - ' . $p['store'] . ': ' . $p['reason'];
 			}
-			$lines[] = '  ' . __( 'Edit:', 'where-to-buy-pro' ) . ' ' . admin_url( 'post.php?post=' . $item_id . '&action=edit' );
+			$lines[] = '  ' . __( 'Edit:', 'where-to-buy-affiliate-tools' ) . ' ' . admin_url( 'post.php?post=' . $item_id . '&action=edit' );
 			$lines[] = '';
 		}
-		$lines[] = __( 'Paused or banned offers come back by themselves if the network approves you again; Offer Link Cloaker checks twice a day.', 'where-to-buy-pro' );
-		$lines[] = __( 'Turn this email off in Where to Buy → Pro Settings.', 'where-to-buy-pro' ) . ' ' . admin_url( 'edit.php?post_type=wtb_item&page=' . Admin\SettingsPage::SLUG );
+		$lines[] = __( 'Paused or banned offers come back by themselves if the network approves you again; Offer Link Cloaker checks twice a day.', 'where-to-buy-affiliate-tools' );
+		$lines[] = __( 'Turn this email off in Where to Buy → Affiliate Tools.', 'where-to-buy-affiliate-tools' ) . ' ' . admin_url( 'edit.php?post_type=wtb_item&page=' . Admin\SettingsPage::SLUG );
 		return implode( "\n", $lines ) . "\n";
 	}
 }
