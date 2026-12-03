@@ -1,12 +1,11 @@
 {
 	"name": "arbe/where-to-buy-pro",
-	"description": "Pro add-on for Where to Buy: Write with AI, WarriorPlus and JVZoo offer import, cloaking from the item screen, click counts and a weekly link check.",
+	"description": "Free add-on for Where to Buy: Write with AI, WarriorPlus and JVZoo offer import, cloaking from the item screen, click counts and a weekly link check.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=8.1",
-		"bignall/wp-foundation": "^0.1.6",
-		"freemius/wordpress-sdk": "^2.12",
+		"bignall/wp-foundation": "^0.1.10",
 		"anthropic-ai/sdk": "^1.10",
 		"nyholm/psr7": "^1.8"
 	},

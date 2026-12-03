@@ -1,8 +1,8 @@
 <?php
 /**
- * Write with AI in Where to Buy's Social posts box (through its wtb_social_box_top and
- * wtb_social_box_saved hooks), and the "Write with AI" bulk action and progress notice in the
- * Items list.
+ * Write with AI in Where to Buy's Social posts box (through its where_to_buy_social_box_top
+ * and where_to_buy_social_box_saved hooks), and the "Write with AI" bulk action and progress
+ * notice in the Items list.
  *
  * @package WhereToBuyPro
  */
@@ -16,35 +16,18 @@ use WhereToBuyPro\Ai\Meta;
 use WhereToBuyPro\Ai\Queue;
 use WhereToBuyPro\Ai\Settings as AiSettings;
 use WhereToBuyPro\App;
-use WhereToBuyPro\Licence;
 
 final class AiBox {
 
 	private const BULK = 'wtbp_ai_write';
 
 	public static function init(): void {
-		add_action( 'wtb_social_box_top', array( self::class, 'render' ) );
-		add_action( 'wtb_social_box_saved', array( self::class, 'save' ), 10, 2 );
+		add_action( 'where_to_buy_social_box_top', array( self::class, 'render' ) );
+		add_action( 'where_to_buy_social_box_saved', array( self::class, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_filter( 'bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'bulkActions' ) );
 		add_filter( 'handle_bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'handleBulk' ), 10, 3 );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
-	}
-
-	/** Without a licence: a short note in the box instead of the button. */
-	public static function initLocked(): void {
-		add_action(
-			'wtb_social_box_top',
-			static function (): void {
-				echo '<p class="description">' . wp_kses_post(
-					sprintf(
-						/* translators: %s: licence page link. */
-						__( 'Write with AI is part of Where to Buy Pro. <a href="%s">Activate your licence</a> to use it.', 'where-to-buy-pro' ),
-						esc_url( Licence::url() )
-					)
-				) . '</p>';
-			}
-		);
 	}
 
 	public static function assets( string $hook ): void {

@@ -28,29 +28,12 @@ final class ImportPage {
 		add_action( 'admin_post_wtbp_import', array( self::class, 'handle' ) );
 	}
 
-	/** Without a licence the page still shows, explaining how to unlock it. */
-	public static function initLocked(): void {
-		add_action(
-			'admin_menu',
-			static function (): void {
-				add_submenu_page( 'edit.php?post_type=wtb_item', __( 'Import Offers', 'where-to-buy-pro' ), __( 'Import Offers', 'where-to-buy-pro' ), 'edit_posts', self::SLUG, array( self::class, 'renderLocked' ) );
-			},
-			20
-		);
-	}
-
 	public static function url( array $args = array() ): string {
 		return add_query_arg( $args, admin_url( 'edit.php?post_type=wtb_item&page=' . self::SLUG ) );
 	}
 
 	public static function menu(): void {
 		add_submenu_page( 'edit.php?post_type=wtb_item', __( 'Import Offers', 'where-to-buy-pro' ), __( 'Import Offers', 'where-to-buy-pro' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
-	}
-
-	public static function renderLocked(): void {
-		echo '<div class="wrap"><h1>' . esc_html__( 'Import Offers', 'where-to-buy-pro' ) . '</h1>';
-		LicencePage::lockedMessage();
-		echo '</div>';
 	}
 
 	private static function tab(): string {

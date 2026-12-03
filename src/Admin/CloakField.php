@@ -21,8 +21,8 @@ final class CloakField {
 	private const NOTICE = 'wtbp_cloak_errors_';
 
 	public static function init(): void {
-		add_action( 'wtb_item_link_fields', array( self::class, 'field' ), 10, 3 );
-		add_action( 'wtb_item_links_saved', array( self::class, 'save' ), 10, 3 );
+		add_action( 'where_to_buy_item_link_fields', array( self::class, 'field' ), 10, 3 );
+		add_action( 'where_to_buy_item_links_saved', array( self::class, 'save' ), 10, 3 );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 	}
 

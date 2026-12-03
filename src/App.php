@@ -23,25 +23,17 @@ final class App {
 		DeadLinks::init();
 		Ai\Meta::init();
 		Migrations::takeOverAiSettings();
-		if ( Licence::active() ) {
-			Ai\Queue::init();
-			Ai\Rest::init();
-		}
+		Ai\Queue::init();
+		Ai\Rest::init();
 
 		if ( is_admin() ) {
-			Admin\LicencePage::init();
 			Admin\SettingsPage::init();
-			if ( Licence::active() ) {
-				Admin\ImportPage::init();
-				Admin\CloakField::init();
-				Admin\ClickColumns::init();
-				Admin\AiBox::init();
-				// The page's labels are translated, so build it at init, not at plugins_loaded.
-				add_action( 'init', static fn () => Admin\AiSettingsPage::init( $plugin ), 1 );
-			} else {
-				Admin\ImportPage::initLocked();
-				Admin\AiBox::initLocked();
-			}
+			Admin\ImportPage::init();
+			Admin\CloakField::init();
+			Admin\ClickColumns::init();
+			Admin\AiBox::init();
+			// The page's labels are translated, so build it at init, not at plugins_loaded.
+			add_action( 'init', static fn () => Admin\AiSettingsPage::init( $plugin ), 1 );
 		}
 	}
 
