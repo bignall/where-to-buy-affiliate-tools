@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, cloaking, where to buy
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 
 Free add-on for Where to Buy. Writes descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, shows clicks for each item and store, and emails you when links stop working.
@@ -36,6 +36,9 @@ If you choose to register (free, optional, from the box on Pro's screens), Pro s
 Releases: bump "Version:" in where-to-buy-pro.php and "Stable tag:" here, add release-notes/vX.Y.Z.md, commit, push a tag vX.Y.Z. The Release workflow builds the zip and publishes a GitHub release.
 
 == Changelog ==
+
+= 0.3.1 =
+* Much smaller: Write with AI now calls Anthropic's Messages API through WordPress's own HTTP functions. The Anthropic PHP SDK and its libraries are gone, and the zip drops from 6.3 MB to about 160 KB.
 
 = 0.3.0 =
 * Free: no licence needed, every feature works on every site. Freemius is removed.

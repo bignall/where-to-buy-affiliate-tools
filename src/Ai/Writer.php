@@ -19,12 +19,6 @@ use WhereToBuy\Cloaker;
 use WhereToBuy\Items;
 use WhereToBuy\Social;
 use WhereToBuy\Stores;
-use WhereToBuyPro\Vendor\Anthropic\Beta\Messages\BetaWebFetchTool20260209;
-use WhereToBuyPro\Vendor\Anthropic\Core\Exceptions\APIConnectionException;
-use WhereToBuyPro\Vendor\Anthropic\Core\Exceptions\APIStatusException;
-use WhereToBuyPro\Vendor\Anthropic\Core\Exceptions\AuthenticationException;
-use WhereToBuyPro\Vendor\Anthropic\Core\Exceptions\InternalServerException;
-use WhereToBuyPro\Vendor\Anthropic\Core\Exceptions\RateLimitException;
 
 final class Writer {
 
@@ -57,7 +51,12 @@ final class Writer {
 		$tools    = array();
 		$pages    = array_values( array_filter( array_column( $facts['stores'], 'page' ) ) );
 		if ( Settings::get( 'fetch_pages' ) && $pages ) {
-			$tools[] = BetaWebFetchTool20260209::with( maxUses: 3, maxContentTokens: 30000 );
+			$tools[] = array(
+				'type'               => 'web_fetch_20260209',
+				'name'               => 'web_fetch',
+				'max_uses'           => 3,
+				'max_content_tokens' => 30000,
+			);
 		}
 		$messages = array(
 			array(
@@ -67,22 +66,20 @@ final class Writer {
 		);
 
 		try {
-			$client = Api::client( 180.0, 2 );
-			$turns  = 0;
+			$turns = 0;
 			do {
 				$args = array(
-					'model'        => $model,
-					'maxTokens'    => 16000,
-					'system'       => self::systemPrompt(),
-					'messages'     => $messages,
-					'outputConfig' => array(
+					'model'         => $model,
+					'max_tokens'    => 16000,
+					'system'        => self::systemPrompt(),
+					'messages'      => $messages,
+					'output_config' => array(
 						'effort' => (string) Settings::get( 'effort' ),
 						'format' => array(
 							'type'   => 'json_schema',
 							'schema' => self::schema(),
 						),
 					),
-					'betas'        => array( 'server-side-fallback-2026-07-01' ),
 				);
 				// Server-side fallbacks retry a declined request on another model. Haiku has none.
 				if ( 'claude-haiku-5-5' !== $model ) {
@@ -91,8 +88,8 @@ final class Writer {
 				if ( $tools ) {
 					$args['tools'] = $tools;
 				}
-				$message = $client->beta->messages->create( ...$args );
-				if ( 'pause_turn' !== $message->stopReason ) {
+				$message = Api::messages( $args, array( 'server-side-fallback-2026-07-01' ), 2 );
+				if ( 'pause_turn' !== ( $message['stop_reason'] ?? '' ) ) {
 					break;
 				}
 				// The server paused a long tool loop: send the turn back and it carries on.
@@ -100,42 +97,32 @@ final class Writer {
 					$messages[0],
 					array(
 						'role'    => 'assistant',
-						'content' => $message->content,
+						'content' => self::resendable( (array) ( $message['content'] ?? array() ) ),
 					),
 				);
 			} while ( ++$turns <= self::MAX_CONTINUATIONS );
-		} catch ( AuthenticationException ) {
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_auth', __( 'The Anthropic API key was refused. Check it under Where to Buy → AI Writing.', 'where-to-buy-pro' ) ) );
-		} catch ( RateLimitException ) {
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_rate', __( 'The Anthropic API is busy (rate limit). Try again in a few minutes.', 'where-to-buy-pro' ) ) );
-		} catch ( InternalServerException ) {
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_busy', __( 'Anthropic’s servers are busy or having trouble right now. Try again in a few minutes.', 'where-to-buy-pro' ) ) );
-		} catch ( APIStatusException $e ) {
-			$detail = $e->getAPIMessage();
-			$detail = null !== $detail && '' !== $detail ? $detail : sprintf( 'HTTP %d', (int) $e->status );
-			/* translators: %s: error from the Anthropic API. */
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_api', sprintf( __( 'The Anthropic API returned an error: %s', 'where-to-buy-pro' ), $detail ) ) );
-		} catch ( APIConnectionException $e ) {
-			/* translators: %s: error message. */
-			return self::fail( $item_id, new \WP_Error( 'wtb_ai_connect', sprintf( __( 'Couldn’t reach the Anthropic API: %s', 'where-to-buy-pro' ), $e->getMessage() ) ) );
+		} catch ( ApiException $e ) {
+			return self::fail( $item_id, self::apiError( $e ) );
 		} catch ( \Throwable $e ) {
 			/* translators: %s: error message. */
 			return self::fail( $item_id, new \WP_Error( 'wtb_ai_error', sprintf( __( 'Writing failed: %s', 'where-to-buy-pro' ), $e->getMessage() ) ) );
 		}
 
-		if ( 'refusal' === $message->stopReason ) {
+		$stop = (string) ( $message['stop_reason'] ?? '' );
+		if ( 'refusal' === $stop ) {
 			return self::fail( $item_id, new \WP_Error( 'wtb_ai_refusal', __( 'Claude declined to write about this item.', 'where-to-buy-pro' ) ) );
 		}
 
 		$json      = '';
 		$used      = $model;
 		$read_page = false;
-		foreach ( $message->content as $block ) {
-			if ( 'text' === $block->type ) {
-				$json .= $block->text;
-			} elseif ( 'fallback' === $block->type ) {
-				$used = (string) ( $block->to->model ?? $used );
-			} elseif ( 'web_fetch_tool_result' === $block->type ) {
+		foreach ( (array) ( $message['content'] ?? array() ) as $block ) {
+			$type = is_array( $block ) ? (string) ( $block['type'] ?? '' ) : '';
+			if ( 'text' === $type ) {
+				$json .= (string) ( $block['text'] ?? '' );
+			} elseif ( 'fallback' === $type ) {
+				$used = (string) ( $block['to']['model'] ?? $used );
+			} elseif ( 'web_fetch_tool_result' === $type ) {
 				$read_page = true;
 			}
 		}
@@ -143,7 +130,7 @@ final class Writer {
 		$read_page = $read_page || $turns > 0;
 		$data      = json_decode( $json, true );
 		if ( ! is_array( $data ) || ! isset( $data['social_short'] ) ) {
-			$why = 'max_tokens' === $message->stopReason ? __( 'The answer was cut off.', 'where-to-buy-pro' ) : __( 'The answer wasn’t in the expected format.', 'where-to-buy-pro' );
+			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'where-to-buy-pro' ) : __( 'The answer wasn’t in the expected format.', 'where-to-buy-pro' );
 			/* translators: %s: reason. */
 			return self::fail( $item_id, new \WP_Error( 'wtb_ai_format', sprintf( __( 'Writing failed: %s', 'where-to-buy-pro' ), $why ) ) );
 		}
@@ -165,6 +152,49 @@ final class Writer {
 		);
 		self::log( $item_id, true, $result['read_page'] ? __( 'Read the store page', 'where-to-buy-pro' ) : __( 'From the item’s own text', 'where-to-buy-pro' ), $used );
 		return $result;
+	}
+
+	/**
+	 * Content blocks ready to send back. Decoding turned empty JSON objects (a tool's "input": {})
+	 * into empty arrays, which the API would refuse.
+	 *
+	 * @param array<int|string, mixed> $content Content blocks from a response.
+	 * @return list<mixed>
+	 */
+	private static function resendable( array $content ): array {
+		return array_map(
+			static function ( $block ) {
+				if ( is_array( $block ) && array_key_exists( 'input', $block ) && array() === $block['input'] ) {
+					$block['input'] = new \stdClass();
+				}
+				return $block;
+			},
+			array_values( $content )
+		);
+	}
+
+	/**
+	 * A failed API call, in words for the site owner.
+	 *
+	 * @param ApiException $e Failure.
+	 */
+	private static function apiError( ApiException $e ): \WP_Error {
+		if ( 0 === $e->status ) {
+			/* translators: %s: error message. */
+			return new \WP_Error( 'wtb_ai_connect', sprintf( __( 'Couldn’t reach the Anthropic API: %s', 'where-to-buy-pro' ), $e->getMessage() ) );
+		}
+		if ( 401 === $e->status || 403 === $e->status ) {
+			return new \WP_Error( 'wtb_ai_auth', __( 'The Anthropic API key was refused. Check it under Where to Buy → AI Writing.', 'where-to-buy-pro' ) );
+		}
+		if ( 429 === $e->status ) {
+			return new \WP_Error( 'wtb_ai_rate', __( 'The Anthropic API is busy (rate limit). Try again in a few minutes.', 'where-to-buy-pro' ) );
+		}
+		if ( $e->status >= 500 ) {
+			return new \WP_Error( 'wtb_ai_busy', __( 'Anthropic’s servers are busy or having trouble right now. Try again in a few minutes.', 'where-to-buy-pro' ) );
+		}
+		$detail = '' !== $e->getMessage() ? $e->getMessage() : sprintf( 'HTTP %d', $e->status );
+		/* translators: %s: error from the Anthropic API. */
+		return new \WP_Error( 'wtb_ai_api', sprintf( __( 'The Anthropic API returned an error: %s', 'where-to-buy-pro' ), $detail ) );
 	}
 
 	/**

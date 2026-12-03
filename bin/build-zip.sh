@@ -26,8 +26,8 @@ find vendor/composer -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
 rm -rf composer.json composer.lock tools
 
 # Fail the build if an unprefixed copy of the library slipped in.
-if grep -rqE "namespace (Bignall\\\\WPFoundation|Anthropic)( |;|\\\\)" vendor vendor-prefixed 2>/dev/null; then
-	echo "Unprefixed WP Foundation or Anthropic SDK found in build" >&2; exit 1
+if grep -rqE "namespace (Bignall\\\\WPFoundation)( |;|\\\\)" vendor vendor-prefixed 2>/dev/null; then
+	echo "Unprefixed WP Foundation found in build" >&2; exit 1
 fi
 
 rm -f "$OUT/$SLUG-$VERSION.zip"
