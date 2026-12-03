@@ -1,6 +1,6 @@
 <?php
 /**
- * Click counts for each item and store, read from Affiliate Link Cloaker's click log.
+ * Click counts for each item and store, read from Offer Link Cloaker's click log.
  *
  * Where to Buy sends clicks through a cloaked link as /go/<link>/<item slug>/, so the cloaker
  * logs the item's slug as the sub-ID. Counting by link and sub-ID gives the clicks for one

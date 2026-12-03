@@ -3,10 +3,10 @@
  * Plugin Name:       Where to Buy Pro
  * Plugin URI:        https://rbcreativesolutions.net/where-to-buy-pro/
  * Description:       Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into Where to Buy items, cloaks store links from the item screen, shows clicks for each item and store, and emails you about links that stopped paying.
- * Version:           0.3.1
+ * Version:           0.3.2
  * Requires at least: 6.5
  * Requires PHP:      8.1
- * Requires Plugins:  where-to-buy, aff-link-cloaker
+ * Requires Plugins:  where-to-buy, offer-link-cloaker
  * Author:            RB Creative Solutions
  * Author URI:        https://rbcreativesolutions.net/
  * License:           GPL-2.0-or-later

@@ -1,7 +1,7 @@
 <?php
 /**
  * Where to Buy → Import Offers: make items from your WarriorPlus offers (listed from the
- * WarriorPlus API through Affiliate Link Cloaker) or from pasted JVZoo links.
+ * WarriorPlus API through Offer Link Cloaker) or from pasted JVZoo links.
  *
  * @package WhereToBuyPro
  */

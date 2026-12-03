@@ -1,7 +1,7 @@
 <?php
 /**
  * "Cloak this link" under each pasted store link in the item editor. When ticked, saving the
- * item makes (or reuses) an Affiliate Link Cloaker link for the URL and points the store at it,
+ * item makes (or reuses) an Offer Link Cloaker link for the URL and points the store at it,
  * so its clicks are counted. Stores already on a cloaked link show their clicks instead.
  *
  * @package WhereToBuyPro

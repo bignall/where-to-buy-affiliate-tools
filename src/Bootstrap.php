@@ -20,7 +20,6 @@ final class Bootstrap {
 	public const PREFIX       = 'wtbp';
 	public const CORE         = 'where-to-buy/where-to-buy.php';
 	public const CORE_VERSION = '0.14.0';
-	public const CLOAKER      = 'aff-link-cloaker/aff-link-cloaker.php';
 
 	public const SUPPORT_URL  = 'https://rbcreativesolutions.net/support/';
 	public const PRIVACY_URL  = 'https://rbcreativesolutions.net/privacy-policy/';
@@ -55,11 +54,11 @@ final class Bootstrap {
 				php: '8.1',
 				wp: '6.5',
 				plugins: array(
-					self::CORE    => 'Where to Buy',
-					self::CLOAKER => 'Affiliate Link Cloaker',
+					self::CORE => 'Where to Buy',
 				)
 			)
 			->requirement( array( self::class, 'coreVersion' ) )
+			->requirement( array( self::class, 'cloaker' ) )
 			->options( array( Settings::OPTION => Settings::defaults() ) )
 			->settings( Ai\Settings::store() )
 			->options(
@@ -78,6 +77,18 @@ final class Bootstrap {
 					add_action( 'init', static fn () => $plugin->support( self::support() ) );
 				}
 			);
+	}
+
+	/**
+	 * Offer Link Cloaker must be active. Checked by its constant rather than its folder, so it
+	 * works from either folder: offer-link-cloaker, or aff-link-cloaker from before the rename.
+	 */
+	public static function cloaker(): ?string {
+		if ( defined( 'ALC_FILE' ) ) {
+			return null;
+		}
+		/* translators: %s: plugin name */
+		return sprintf( __( 'The plugin "%s" must be installed and active.', 'where-to-buy-pro' ), 'Offer Link Cloaker' );
 	}
 
 	/** Where to Buy must be new enough to have the item editor and Social posts hooks Pro uses. */

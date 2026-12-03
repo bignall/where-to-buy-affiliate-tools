@@ -123,7 +123,7 @@ final class DeadLinks {
 			$lines[] = '  ' . __( 'Edit:', 'where-to-buy-pro' ) . ' ' . admin_url( 'post.php?post=' . $item_id . '&action=edit' );
 			$lines[] = '';
 		}
-		$lines[] = __( 'Paused or banned offers come back by themselves if the network approves you again; Affiliate Link Cloaker checks twice a day.', 'where-to-buy-pro' );
+		$lines[] = __( 'Paused or banned offers come back by themselves if the network approves you again; Offer Link Cloaker checks twice a day.', 'where-to-buy-pro' );
 		$lines[] = __( 'Turn this email off in Where to Buy → Pro Settings.', 'where-to-buy-pro' ) . ' ' . admin_url( 'edit.php?post_type=wtb_item&page=' . Admin\SettingsPage::SLUG );
 		return implode( "\n", $lines ) . "\n";
 	}

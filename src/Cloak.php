@@ -1,6 +1,6 @@
 <?php
 /**
- * Everything Pro asks of Affiliate Link Cloaker, in one place, so a change on the cloaker's
+ * Everything Pro asks of Offer Link Cloaker, in one place, so a change on the cloaker's
  * side only needs fixing here.
  *
  * @package WhereToBuyPro
