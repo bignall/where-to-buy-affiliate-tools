@@ -59,7 +59,12 @@ final class Bootstrap {
 			)
 			->requirement( array( self::class, 'coreVersion' ) )
 			->requirement( array( self::class, 'cloaker' ) )
-			->options( array( Settings::OPTION => Settings::defaults() ) )
+			->options(
+				array(
+					Settings::OPTION   => Settings::defaults(),
+					ImageRoles::OPTION => ImageRoles::defaults(),
+				)
+			)
 			->settings( Ai\Settings::store() )
 			->options(
 				array(

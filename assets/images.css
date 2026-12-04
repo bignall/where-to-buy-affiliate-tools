@@ -1,0 +1,83 @@
+/* Where to Buy Affiliate Tools: Images box and Image roles settings. */
+.wtbp-images__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 12px;
+	margin: 0;
+}
+.wtbp-img {
+	position: relative;
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	padding: 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+.wtbp-img--placeholder {
+	border-style: dashed;
+	background: #f6f7f7;
+	visibility: visible !important;
+}
+.wtbp-img__handle {
+	flex: 0 0 8px;
+	cursor: move;
+	background: radial-gradient(#a7aaad 1px, transparent 1.5px) 0 0 / 4px 4px;
+}
+.wtbp-img__thumb {
+	flex: 0 0 96px;
+	width: 96px;
+	height: 96px;
+	object-fit: contain;
+	background: #f0f0f1;
+	cursor: move;
+}
+.wtbp-img__body {
+	min-width: 0;
+}
+.wtbp-img__file {
+	margin: 0 0 6px;
+	overflow-wrap: anywhere;
+	color: #50575e;
+}
+.wtbp-img__file strong {
+	color: #1d2327;
+}
+.wtbp-img__roles {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	margin: 0 0 6px;
+	padding: 0;
+	border: 0;
+}
+.wtbp-img__need {
+	margin-inline-start: 6px;
+	color: #646970;
+	font-size: 12px;
+}
+.wtbp-img__role--nofit {
+	color: #8c8f94;
+}
+.wtbp-img__warn {
+	display: block;
+	color: #b32d2e;
+	font-size: 12px;
+}
+.wtbp-images__empty[hidden] {
+	display: none;
+}
+
+.wtbp-roles {
+	max-width: 900px;
+}
+.wtbp-roles__table td {
+	vertical-align: middle;
+}
+.wtbp-roles__size input:disabled {
+	opacity: 0.5;
+}
+.wtbp-roles__intro {
+	max-width: 900px;
+}

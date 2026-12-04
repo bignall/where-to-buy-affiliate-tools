@@ -19,6 +19,7 @@ final class App {
 		self::$plugin = $plugin;
 
 		Settings::init();
+		ImageRoles::init();
 		DeadLinks::init();
 		Ai\Meta::init();
 		Migrations::takeOverAiSettings();
@@ -30,6 +31,8 @@ final class App {
 			Admin\ImportPage::init();
 			Admin\CloakField::init();
 			Admin\ClickColumns::init();
+			Admin\ImageRolesSettings::init();
+			Admin\ImagesBox::init();
 			Admin\AiBox::init();
 			// The page's labels are translated, so build it at init, not at plugins_loaded.
 			add_action( 'init', static fn () => Admin\AiSettingsPage::init( $plugin ), 1 );

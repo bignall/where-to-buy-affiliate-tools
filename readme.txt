@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, where to buy
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Formerly Where to Buy Pro. Free, with every feature included. Needs [Where to Bu
 * **Cloak this link**: tick it under any pasted store link in the item editor and saving makes a cloaked link for it (or reuses one you already have). Not offered for Amazon unless you switch it on under Where to Buy → Affiliate Tools, because Amazon's rules require that people can tell a link goes to Amazon.
 * **Clicks**: each cloaked store link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Offer Link Cloaker's click log, using the item as the sub-ID, so a link shared by several items is counted per item.
 * **Weekly link check**: an email listing store buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under Where to Buy → Affiliate Tools.
+* **Image roles**: give an item any number of images in its Images box, drag them into order, and tick what each one is for: Primary (the featured image), or roles you add under Where to Buy → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
 
 Items and links made with Affiliate Tools are ordinary Where to Buy items and Offer Link Cloaker links, so they keep working if you remove it.
 
@@ -61,6 +62,9 @@ Releases: bump "Version:" in where-to-buy-affiliate-tools.php and "Stable tag:" 
 
 == Upgrade Notice ==
 
+= 0.5.0 =
+Items can have any number of images, each with roles such as Banner or Icon.
+
 = 0.4.1 =
 Tidier code for the WordPress.org review. Nothing changes in how it works.
 
@@ -68,6 +72,12 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.5.0 =
+* Image roles: give an item any number of images in its new Images box, drag them into order, and tick the roles each one is for. Primary is the featured image.
+* Set up roles under Where to Buy → Affiliate Tools → Image roles. A role can require an image size, exactly or at least; images that don't fit can't be given it.
+* One image can have several roles, and a role can have several images.
+* The REST API shows an item's images and their roles in a new wtbp_images field.
 
 = 0.4.1 =
 * Tidier code for the WordPress.org review: the import form cleans its choices before using them, and the click counts query names its table the way WordPress recommends.

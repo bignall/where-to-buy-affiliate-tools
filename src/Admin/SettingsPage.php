@@ -46,6 +46,7 @@ final class SettingsPage {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Where to Buy Affiliate Tools Settings', 'where-to-buy-affiliate-tools' ); ?></h1>
+			<?php settings_errors(); ?>
 			<?php if ( 'failed' === $tested ) : ?>
 				<div class="notice notice-error"><p><?php esc_html_e( 'WordPress couldn’t send the email. Check your site’s email setup (an SMTP plugin usually fixes this).', 'where-to-buy-affiliate-tools' ); ?></p></div>
 			<?php elseif ( '' !== $tested ) : ?>
@@ -91,6 +92,8 @@ final class SettingsPage {
 				<?php wp_nonce_field( 'wtbp_test_email' ); ?>
 				<?php submit_button( __( 'Send the link check now', 'where-to-buy-affiliate-tools' ), 'secondary', 'submit', false ); ?>
 			</form>
+
+			<?php ImageRolesSettings::render(); ?>
 		</div>
 		<?php
 	}

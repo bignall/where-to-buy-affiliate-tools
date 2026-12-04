@@ -28,3 +28,12 @@ function get_bloginfo( string $show = '' ): string { // phpcs:ignore
 function wp_specialchars_decode( string $text, $quote = 0 ): string { // phpcs:ignore
 	return htmlspecialchars_decode( $text, ENT_QUOTES );
 }
+function sanitize_key( string $key ): string { // phpcs:ignore
+	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $key ) );
+}
+function sanitize_text_field( string $text ): string { // phpcs:ignore
+	return trim( preg_replace( '/[\r\n\t ]+/', ' ', strip_tags( $text ) ) );
+}
+function remove_accents( string $text ): string { // phpcs:ignore
+	return $text;
+}
