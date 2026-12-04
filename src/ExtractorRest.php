@@ -4,7 +4,10 @@
  *
  *   GET  wtbp/v1/extractor/setup          Site name, stores, categories and image roles.
  *   GET  wtbp/v1/extractor/links?search=  Cloaked links to choose from.
+ *   GET  wtbp/v1/extractor/items?search=  Items to choose from, for updating one.
  *   POST wtbp/v1/extractor/items          Make an item (see Extractor::create()).
+ *   GET  wtbp/v1/extractor/items/<id>     One item, as the extension shows it.
+ *   POST wtbp/v1/extractor/items/<id>     Change an item (see Extractor::update()).
  *
  * @package WhereToBuyPro
  */
@@ -59,9 +62,40 @@ final class ExtractorRest {
 			self::NS,
 			'/extractor/items',
 			array(
-				'methods'             => 'POST',
-				'callback'            => array( self::class, 'create' ),
-				'permission_callback' => array( self::class, 'canEdit' ),
+				array(
+					'methods'             => 'GET',
+					'callback'            => static fn ( \WP_REST_Request $r ) => rest_ensure_response( Extractor::search( (string) $r['search'] ) ),
+					'permission_callback' => array( self::class, 'canEdit' ),
+					'args'                => array(
+						'search' => array(
+							'type'              => 'string',
+							'default'           => '',
+							'sanitize_callback' => 'sanitize_text_field',
+						),
+					),
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( self::class, 'create' ),
+					'permission_callback' => array( self::class, 'canEdit' ),
+				),
+			)
+		);
+		$can_item = static fn ( \WP_REST_Request $r ): bool => Extractor::canEditItem( (int) $r['id'] );
+		register_rest_route(
+			self::NS,
+			'/extractor/items/(?P<id>\\d+)',
+			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => static fn ( \WP_REST_Request $r ) => rest_ensure_response( Extractor::load( (int) $r['id'] ) ),
+					'permission_callback' => $can_item,
+				),
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( self::class, 'update' ),
+					'permission_callback' => $can_item,
+				),
 			)
 		);
 	}
@@ -70,5 +104,11 @@ final class ExtractorRest {
 		$data = $request->get_json_params();
 		$made = Extractor::create( is_array( $data ) ? $data : array() );
 		return is_wp_error( $made ) ? $made : new \WP_REST_Response( $made, 201 );
+	}
+
+	public static function update( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
+		$data  = $request->get_json_params();
+		$saved = Extractor::update( (int) $request['id'], is_array( $data ) ? $data : array() );
+		return is_wp_error( $saved ) ? $saved : rest_ensure_response( $saved );
 	}
 }

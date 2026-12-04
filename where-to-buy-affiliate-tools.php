@@ -3,7 +3,7 @@
  * Plugin Name:       Where to Buy Affiliate Tools
  * Plugin URI:        https://rbcreativesolutions.net/where-to-buy-affiliate-tools/
  * Description:       Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into Where to Buy items, cloaks store links from the item screen, shows clicks for each item and store, and emails you about links that stopped paying.
- * Version:           0.6.0
+ * Version:           0.7.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  where-to-buy, offer-link-cloaker

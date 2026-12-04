@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "Where to Buy",
-	"version": "0.1.0",
-	"description": "Take a product's title, description and images from any page and add it to your Where to Buy WordPress site, with your affiliate link.",
+	"version": "0.2.0",
+	"description": "Take a product's title, description and images from any page and add it to your Where to Buy WordPress site, or update an item you already have.",
 	"permissions": [
 		"activeTab",
 		"scripting",

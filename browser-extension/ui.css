@@ -42,3 +42,13 @@ textarea { resize: vertical; }
 .wtb-options main { max-width: 560px; margin: 32px auto; padding: 0 16px; }
 .wtb-options label { display: block; font-weight: 600; margin: 16px 0 4px; }
 .wtb-options .lead { color: var(--muted); }
+.wtb-panel .mode { display: flex; gap: 4px; margin: 10px 0 6px; }
+.wtb-panel .itembar { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; padding: 8px 10px; border-radius: 4px; background: #f0f6fc; border-inline-start: 4px solid var(--accent); }
+.wtb-panel .itembar a { color: var(--accent); }
+.wtb-panel #itemList li.item { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; }
+.wtb-panel #itemList li.item img, .wtb-panel #itemList li.item .noimg { grid-row: span 2; width: 40px; height: 40px; object-fit: cover; border-radius: 3px; background: #f0f0f1; }
+.wtb-panel .links { list-style: none; margin: 0 0 8px; padding: 0; }
+.wtb-panel .links li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.wtb-panel .links small { grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wtb-panel .links button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.wtb-panel .row select { flex: 1; }

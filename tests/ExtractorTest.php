@@ -42,4 +42,10 @@ final class ExtractorTest extends TestCase {
 		$this->assertFalse( Extractor::isAmazonImage( 'https://bookbloom.net/cover.png' ) );
 		$this->assertFalse( Extractor::isAmazonImage( 'https://notamazon.com/x.jpg' ) );
 	}
+
+	public function test_notes_as_plain_text(): void {
+		$this->assertSame( "One.\n\nTwo & three.", Extractor::plainText( "<p>One.</p>\n<p>Two &amp; three.</p>" ) );
+		$this->assertSame( "Great lamp. Review\nBright\nWarm", Extractor::plainText( '<p>Great lamp. <a href="#">Review</a></p><ul><li>Bright</li><li>Warm</li></ul>' ) );
+		$this->assertSame( "Line one\nline two", Extractor::plainText( 'Line one<br>line two' ) );
+	}
 }

@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, where to buy
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Formerly Where to Buy Pro. Free, with every feature included. Needs [Where to Bu
 * **Clicks**: each cloaked store link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Offer Link Cloaker's click log, using the item as the sub-ID, so a link shared by several items is counted per item.
 * **Weekly link check**: an email listing store buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under Where to Buy → Affiliate Tools.
 * **Image roles**: give an item any number of images in its Images box, drag them into order, and tick what each one is for: Primary (the featured image), or roles you add under Where to Buy → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
-* **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate link (or one of your cloaked links), categories and image roles. Your site copies the images into its Media Library. Connects with an Application Password.
+* **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate links (or your cloaked links), categories and image roles. It can also update an item you already have. Your site copies the images into its Media Library. Connects with an Application Password.
 
 Items and links made with Affiliate Tools are ordinary Where to Buy items and Offer Link Cloaker links, so they keep working if you remove it.
 
@@ -63,6 +63,9 @@ Releases: bump "Version:" in where-to-buy-affiliate-tools.php and "Stable tag:" 
 
 == Upgrade Notice ==
 
+= 0.7.0 =
+The browser extension can now update items you already have. Update the plugin before the extension (0.2.0).
+
 = 0.6.0 =
 Adds the Where to Buy browser extension: add items from any product page.
 
@@ -76,6 +79,11 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.7.0 =
+* The browser extension (0.2.0) can update an item you already have: change its text, add or remove store links, add, remove or re-role images, and change categories.
+* New items from the extension can have several store links.
+* New REST routes: GET wtbp/v1/extractor/items (search), GET and POST wtbp/v1/extractor/items/<id>.
 
 = 0.6.0 =
 * New Where to Buy browser extension (Chrome, Edge, Brave): read a product page, pick text and images by clicking them, choose your affiliate link or a cloaked link, categories and image roles, and add it to your site as an item. The extension zip comes with each release.

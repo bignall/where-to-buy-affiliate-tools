@@ -19,6 +19,19 @@
 	</section>
 
 	<form id="form" hidden>
+		<div class="mode">
+			<label class="inline"><input type="radio" name="mode" value="new" checked> New item</label>
+			<label class="inline"><input type="radio" name="mode" value="update"> Update an item</label>
+		</div>
+		<div id="itemPick" hidden>
+			<input id="itemSearch" type="search" placeholder="Search your items">
+			<ul id="itemList" class="choices"></ul>
+		</div>
+		<div id="itemBar" class="itembar" hidden>
+			<span>Updating <strong id="itemTitle"></strong> <span id="itemStatus" class="hint"></span></span>
+			<span><a id="itemEdit" href="#" target="_blank">Edit in WordPress</a> · <button type="button" class="link" id="itemChange">Choose another</button></span>
+		</div>
+
 		<div class="actions">
 			<button type="button" id="read" class="primary">Read this page</button>
 			<button type="button" id="reset">Start over</button>
@@ -32,10 +45,12 @@
 		<div class="row"><textarea id="description" rows="3"></textarea><button type="button" class="pick" data-field="description" title="Click text on the page to use it">Pick</button></div>
 
 		<label for="notes">Longer notes <span class="optional">(optional)</span></label>
+		<p id="notesRich" class="warn" hidden>These notes have formatting (links, lists or headings). Changing them here saves plain paragraphs, so the formatting would be lost. Leave them as they are to keep it.</p>
 		<div class="row"><textarea id="notes" rows="4"></textarea><button type="button" class="pick" data-field="notes" title="Click text on the page to add it">Pick</button></div>
 
 		<fieldset>
-			<legend>Store link</legend>
+			<legend>Store links</legend>
+			<ul id="links" class="links"></ul>
 			<label class="inline"><input type="radio" name="linkMode" value="url" checked> Paste a link</label>
 			<label class="inline"><input type="radio" name="linkMode" value="alc"> Use a cloaked link</label>
 			<div id="linkUrl">
@@ -48,7 +63,8 @@
 				<p id="alcChosen" class="hint"></p>
 			</div>
 			<label for="store">Store</label>
-			<select id="store"></select>
+			<div class="row"><select id="store"></select><button type="button" id="addLink">Add link</button></div>
+			<small>Add a link for each store. A link filled in here is added when you save, even without clicking Add link. A second link for the same store replaces the first.</small>
 		</fieldset>
 
 		<fieldset>

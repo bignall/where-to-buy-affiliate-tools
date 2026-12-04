@@ -37,3 +37,6 @@ function sanitize_text_field( string $text ): string { // phpcs:ignore
 function remove_accents( string $text ): string { // phpcs:ignore
 	return $text;
 }
+function wp_strip_all_tags( string $text ): string { // phpcs:ignore
+	return trim( strip_tags( $text ) );
+}
