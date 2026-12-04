@@ -25,6 +25,7 @@ final class App {
 		Migrations::takeOverAiSettings();
 		Ai\Queue::init();
 		Ai\Rest::init();
+		ExtractorRest::init();
 
 		if ( is_admin() ) {
 			Admin\SettingsPage::init();

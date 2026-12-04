@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Where to Buy</title>
+	<link rel="stylesheet" href="ui.css">
+</head>
+<body class="wtb-panel">
+	<header>
+		<strong>Where to Buy</strong>
+		<span id="site" class="hint"></span>
+		<a href="#" id="openOptions">Settings</a>
+	</header>
+
+	<section id="notConnected" hidden>
+		<p>Connect the extension to your WordPress site to start.</p>
+		<p><button type="button" class="primary" id="connect">Open Settings</button></p>
+		<p id="connectError" class="error"></p>
+	</section>
+
+	<form id="form" hidden>
+		<div class="actions">
+			<button type="button" id="read" class="primary">Read this page</button>
+			<button type="button" id="reset">Start over</button>
+		</div>
+		<p id="readStatus" role="status"></p>
+
+		<label for="title">Title</label>
+		<div class="row"><input id="title" type="text" required><button type="button" class="pick" data-field="title" title="Click text on the page to use it">Pick</button></div>
+
+		<label for="description">Short description</label>
+		<div class="row"><textarea id="description" rows="3"></textarea><button type="button" class="pick" data-field="description" title="Click text on the page to use it">Pick</button></div>
+
+		<label for="notes">Longer notes <span class="optional">(optional)</span></label>
+		<div class="row"><textarea id="notes" rows="4"></textarea><button type="button" class="pick" data-field="notes" title="Click text on the page to add it">Pick</button></div>
+
+		<fieldset>
+			<legend>Store link</legend>
+			<label class="inline"><input type="radio" name="linkMode" value="url" checked> Paste a link</label>
+			<label class="inline"><input type="radio" name="linkMode" value="alc"> Use a cloaked link</label>
+			<div id="linkUrl">
+				<input id="url" type="url" placeholder="https://… your affiliate link">
+				<small>Filled with this page's address when you read it. Replace it with your affiliate link.</small>
+			</div>
+			<div id="linkAlc" hidden>
+				<input id="alcSearch" type="search" placeholder="Search your cloaked links">
+				<ul id="alcList" class="choices"></ul>
+				<p id="alcChosen" class="hint"></p>
+			</div>
+			<label for="store">Store</label>
+			<select id="store"></select>
+		</fieldset>
+
+		<fieldset>
+			<legend>Categories</legend>
+			<div id="categories" class="checks"></div>
+			<input id="newCategories" type="text" placeholder="New categories, separated by commas">
+		</fieldset>
+
+		<fieldset>
+			<legend>Images</legend>
+			<p class="hint">Tick the images to copy to your site, and the roles each one is for. Only roles an image fits can be ticked.</p>
+			<ul id="images" class="images"></ul>
+			<div class="actions">
+				<button type="button" class="pick" data-field="image">Pick an image on the page</button>
+			</div>
+			<div class="row"><input id="imageUrl" type="url" placeholder="Or paste an image address"><button type="button" id="addImage">Add</button></div>
+			<p class="hint">You're responsible for following each affiliate program's rules on using its images.</p>
+		</fieldset>
+
+		<div class="actions">
+			<button type="submit" class="primary" id="send">Add to Where to Buy</button>
+		</div>
+		<div id="result" role="status"></div>
+	</form>
+
+	<script src="api.js"></script>
+	<script src="page.js"></script>
+	<script src="panel.js"></script>
+</body>
+</html>

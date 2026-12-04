@@ -1,0 +1,30 @@
+{
+	"manifest_version": 3,
+	"name": "Where to Buy",
+	"version": "0.1.0",
+	"description": "Take a product's title, description and images from any page and add it to your Where to Buy WordPress site, with your affiliate link.",
+	"permissions": [
+		"activeTab",
+		"scripting",
+		"storage",
+		"sidePanel"
+	],
+	"optional_host_permissions": [
+		"https://*/*",
+		"http://*/*"
+	],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"action": {
+		"default_title": "Where to Buy"
+	},
+	"side_panel": {
+		"default_path": "panel.html"
+	},
+	"options_ui": {
+		"page": "options.html",
+		"open_in_tab": true
+	},
+	"minimum_chrome_version": "116"
+}

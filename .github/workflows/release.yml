@@ -43,6 +43,9 @@ jobs:
       - name: Build zip
         run: bin/build-zip.sh
 
+      - name: Build browser extension zip
+        run: bin/build-extension-zip.sh
+
       - name: Smoke-check the zip
         run: |
           ZIP="dist/where-to-buy-affiliate-tools-${{ steps.version.outputs.version }}.zip"
@@ -59,6 +62,7 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           ZIP="dist/where-to-buy-affiliate-tools-${{ steps.version.outputs.version }}.zip"
+          EXT="$(ls dist/where-to-buy-extension-*.zip)"
           # Title from the notes file's "# Heading" (else the tag); body is the rest of the file.
           BODY="${RUNNER_TEMP}/release-notes.md"
           set +e
@@ -73,7 +77,7 @@ jobs:
           echo "Release title: ${TITLE}"
           if gh release view "$TAG" > /dev/null 2>&1; then
             # Release already exists (e.g. created by hand): keep its title and notes, (re)attach the zip.
-            gh release upload "$TAG" "$ZIP" --clobber
+            gh release upload "$TAG" "$ZIP" "$EXT" --clobber
           else
-            gh release create "$TAG" "$ZIP" --verify-tag --title "$TITLE" "${NOTES[@]}"
+            gh release create "$TAG" "$ZIP" "$EXT" --verify-tag --title "$TITLE" "${NOTES[@]}"
           fi

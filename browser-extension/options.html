@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Where to Buy – Settings</title>
+	<link rel="stylesheet" href="ui.css">
+</head>
+<body class="wtb-options">
+	<main>
+		<h1>Where to Buy</h1>
+		<p class="lead">Connect the extension to your WordPress site so it can add items to Where to Buy. Your site needs Where to Buy Affiliate Tools 0.6.0 or newer.</p>
+
+		<form id="settings">
+			<label for="siteUrl">WordPress site address</label>
+			<input id="siteUrl" type="url" placeholder="https://example.com" required>
+
+			<label for="username">WordPress user name</label>
+			<input id="username" type="text" autocomplete="username" required>
+
+			<label for="appPassword">Application Password</label>
+			<input id="appPassword" type="password" autocomplete="new-password" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx">
+			<p class="hint">Create one in WordPress under <strong>Users → Profile → Application Passwords</strong> (name it "Where to Buy extension"). It only works over HTTPS. Leave blank to keep the saved one. It's stored in this browser only.</p>
+
+			<div class="actions">
+				<button type="submit" class="primary">Save &amp; test connection</button>
+			</div>
+			<p id="result" role="status"></p>
+		</form>
+	</main>
+	<script src="api.js"></script>
+	<script src="options.js"></script>
+</body>
+</html>
